@@ -1,0 +1,53 @@
+{
+  "task": "R31-T001",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "branch": "main",
+    "author": "Course Student <student@example.invalid>",
+    "commits": [
+      "A: create notes.txt with 'alpha\\n'",
+      "B: append 'beta\\n' to notes.txt; create branch topic at B",
+      "C: add todo.txt with 'one\\n'"
+    ],
+    "command": "GIT_DIFF_OPTS=-u0 git diff topic~1 topic"
+  },
+  "expected": {
+    "main_at": "C",
+    "topic_at": "B",
+    "status_clean": true,
+    "default_diff_hunk": "@@ -1 +1,2 @@\n alpha\n+beta\n",
+    "u0_diff_hunk": "@@ -1,0 +2 @@ alpha\n+beta\n"
+  },
+  "actual_run1": {
+    "commits": {
+      "A": "002ae721c766dbab07c0acdc0f7d8f847dd64f9f",
+      "B": "bf68278b69e2b31c58789fc5a0232af664065774",
+      "C": "98ed0d60ac5a7a3dccb21b36d37956e3c91c267c"
+    },
+    "refs": {
+      "main": "98ed0d60ac5a7a3dccb21b36d37956e3c91c267c",
+      "topic": "bf68278b69e2b31c58789fc5a0232af664065774"
+    },
+    "files": {
+      "notes.txt": "alpha\nbeta\n",
+      "todo.txt": "one\n"
+    },
+    "index": [
+      "100644 fbbee861521bd5355538b096fa3998541cd33909 0\tnotes.txt",
+      "100644 5626abf0f72e58d7a153368ba57db4c673c0e171 0\ttodo.txt"
+    ],
+    "status_clean": true,
+    "log": [
+      "C: add todo.txt (HEAD -> main)",
+      "B: append beta to notes.txt (topic)",
+      "A: create notes.txt ()"
+    ],
+    "default_diff": "diff --git a/notes.txt b/notes.txt\nindex 4a58007..fbbee86 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1 +1,2 @@\n alpha\n+beta\n",
+    "u0_diff": "diff --git a/notes.txt b/notes.txt\nindex 4a58007..fbbee86 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1,0 +2 @@ alpha\n+beta\n"
+  },
+  "actual_run2_matches_run1": true,
+  "passed": true
+}
