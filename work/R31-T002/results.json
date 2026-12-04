@@ -1,0 +1,56 @@
+{
+  "task": "R31-T002",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "initial_commits": [
+      "A: notes.txt=alpha",
+      "B: notes.txt=alpha+beta (topic)",
+      "C: todo.txt=one (main)"
+    ],
+    "operations": [
+      "git checkout topic",
+      "append 'gamma\\n' to notes.txt",
+      "git add notes.txt",
+      "git commit -m 'D: append gamma to notes.txt'"
+    ]
+  },
+  "expected": {
+    "after_checkout": {
+      "HEAD": "topic",
+      "commit": "B",
+      "todo_exists": false
+    },
+    "after_modify": {
+      "status": " M notes.txt"
+    },
+    "after_add": {
+      "status": "M  notes.txt",
+      "HEAD_commit": "B"
+    },
+    "after_commit": {
+      "HEAD": "topic",
+      "commit": "D",
+      "D_parent": "B",
+      "main_commit": "C",
+      "clean": true
+    }
+  },
+  "actual": {
+    "commits": {
+      "A": "56dba11e5f31361b2c1f419344e7397abef75965",
+      "B": "6f810a85b5d548e745b76f5471addd90dae32937",
+      "C": "ec19f7d476f629c7e2a83e1bd5b2fd160750ebcb",
+      "D": "70b775328dfc2fb3b8dcfb6fe56c6659b6aa4bcc"
+    },
+    "after_modify_status": "M notes.txt",
+    "after_add_status": "M  notes.txt",
+    "final_HEAD": "topic",
+    "final_HEAD_parent": "6f810a85b5d548e745b76f5471addd90dae32937",
+    "final_main": "ec19f7d476f629c7e2a83e1bd5b2fd160750ebcb",
+    "final_status_clean": true
+  },
+  "passed": true
+}
