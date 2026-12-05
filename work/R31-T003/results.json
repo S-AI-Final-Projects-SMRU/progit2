@@ -1,0 +1,32 @@
+{
+  "task": "R31-T003",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "commits": {
+      "A": "7cb6033e04a8075eb8a6fc5983512bdae4d02934",
+      "B": "5f9a89cc6358578bc7a02a5e6edd980eefed91da",
+      "C": "84cb9493c9f452325d515f45ff3f31f41c4f7093"
+    },
+    "helper": "store --file <temp>/.my-credentials",
+    "recovery": [
+      "git credential reject",
+      "git config --unset credential.helper"
+    ]
+  },
+  "expected": {
+    "tree_matches": true,
+    "stored_before_reject": true,
+    "empty_after_reject": true,
+    "helper_unset": true
+  },
+  "actual": {
+    "tree_before": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "tree_after": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "after_reject_output": "",
+    "helper_get_returncode": 1
+  },
+  "passed": true
+}
