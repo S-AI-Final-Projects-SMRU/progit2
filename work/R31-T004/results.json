@@ -1,0 +1,32 @@
+{
+  "task": "R31-T004",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "remote": "local bare repository via file:// URL",
+    "commits": {
+      "A": "cbd3cca1fae8a24bbf5436f56a411707cbcc68e1",
+      "B": "ffc75a6c73e18de9b225d32a3d50c04a897cac28",
+      "C": "d442cc8331ee6c8e592da792131f11b63b342811",
+      "D": "43aad3006d94de1b2928029a1b7ca24403486524"
+    }
+  },
+  "expected": {
+    "head_ref": "refs/heads/topic",
+    "topic_at": "D",
+    "origin_topic_at": "D",
+    "main_fixed_at": "C",
+    "origin_main_fixed_at": "C"
+  },
+  "actual": {
+    "head_ref": "refs/heads/topic",
+    "refs/heads/topic": "43aad3006d94de1b2928029a1b7ca24403486524",
+    "refs/remotes/origin/topic": "43aad3006d94de1b2928029a1b7ca24403486524",
+    "refs/heads/main": "d442cc8331ee6c8e592da792131f11b63b342811",
+    "refs/remotes/origin/main": "d442cc8331ee6c8e592da792131f11b63b342811",
+    "status_sb": "## topic...origin/topic"
+  },
+  "passed": true
+}
