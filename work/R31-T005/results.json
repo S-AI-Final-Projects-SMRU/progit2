@@ -6,26 +6,31 @@
   },
   "inputs": {
     "commits": {
-      "A": "ae7f68276023adc721ff45fa3241059e4ac0dcbb",
-      "B": "f4b1b12139b6784706f48a4435e187ff9cbb48aa",
-      "C": "c93187fff88ae7213017dddc4f1239567e32942f"
+      "A": "bc5bfaebb8caee000c324d5245cc154b6d72e4c4",
+      "B": "b2e8dc86a3767df40fe8d5bf5b3a4d0130387afd",
+      "C": "ee8a71972f6accdc7709d849e24e3c78297ccfa2"
     },
     "spaced_paths": [
       "release notes.txt",
       "sample data/draft.txt"
-    ]
+    ],
+    "ambiguous_name": "topic"
   },
   "expected": {
     "status_after_stash": "M notes.txt",
-    "unquoted_split_fails": true,
+    "unquoted_split_error": "error: pathspec ':(prefix:0)release' did not match any file(s) known to git",
+    "ambiguous_diff_error": "fatal: ambiguous argument 'topic': both revision and filename",
     "restored_after_pop": true
   },
   "actual": {
     "status_after_stash": "M notes.txt",
     "stash_list": "stash@{0}: On main: save release notes and sample data",
-    "unquoted_split_returncode": 1,
+    "unquoted_split_stderr": "error: pathspec ':(prefix:0)release' did not match any file(s) known to git\nDid you forget to 'git add'?",
+    "diff_without_separator_stderr": "fatal: ambiguous argument 'topic': both revision and filename\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'",
+    "diff_with_separator_ok": true,
     "release_notes_after_pop": "v1\nv2\n",
-    "draft_after_pop": "raw\nclean\n"
+    "draft_after_pop": "raw\nclean\n",
+    "topic_after_pop": "file-v2\n"
   },
   "passed": true
 }

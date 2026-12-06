@@ -51,14 +51,15 @@ def main() -> int:
         run_git(repo, ["commit", "-m", "C: add todo.txt"])
         commit_c = run_git(repo, ["rev-parse", "HEAD"]).stdout.strip()
 
-        # Add file and directory with spaces
+        # Add file and directory with spaces, plus a file named 'topic' (matching branch 'topic')
         (repo / "release notes.txt").write_text("v1\n", encoding="utf-8")
         (repo / "sample data").mkdir()
         (repo / "sample data" / "draft.txt").write_text("raw\n", encoding="utf-8")
-        run_git(repo, ["add", "release notes.txt", "sample data/draft.txt"])
-        run_git(repo, ["commit", "-m", "D: track spaced paths"])
+        (repo / "topic").write_text("file-v1\n", encoding="utf-8")
+        run_git(repo, ["add", "release notes.txt", "sample data/draft.txt", "topic"])
+        run_git(repo, ["commit", "-m", "D: track spaced paths and topic file"])
 
-        # Modify all three files
+        # Modify notes.txt, spaced paths, and topic file
         (repo / "notes.txt").write_text("alpha\nbeta\ngamma\n", encoding="utf-8")
         (repo / "release notes.txt").write_text("v1\nv2\n", encoding="utf-8")
         (repo / "sample data" / "draft.txt").write_text("raw\nclean\n", encoding="utf-8")
@@ -74,14 +75,33 @@ def main() -> int:
         stash_list = run_git(repo, ["stash", "list"]).stdout.strip()
         assert "save release notes and sample data" in stash_list
 
-        # Unquoted split pathspec fails as expected
+        # 1. Unquoted split pathspec fails with exact pathspec error in stderr
         bad_res = run_git(repo, ["stash", "push", "--", "release", "notes.txt"], check=False)
         assert bad_res.returncode != 0, "Expected unquoted split pathspec to fail"
+        assert "error: pathspec ':(prefix:0)release' did not match any file(s) known to git" in bad_res.stderr, (
+            f"Unexpected stderr: {bad_res.stderr!r}"
+        )
 
         # Pop stash and confirm spaced paths are restored
         run_git(repo, ["stash", "pop"])
         assert (repo / "release notes.txt").read_text(encoding="utf-8") == "v1\nv2\n"
         assert (repo / "sample data" / "draft.txt").read_text(encoding="utf-8") == "raw\nclean\n"
+
+        # 2. Filename-vs-revision ambiguity: 'topic' is both a branch and a modified file
+        (repo / "topic").write_text("file-v2\n", encoding="utf-8")
+        diff_no_sep = run_git(repo, ["diff", "topic"], check=False)
+        assert diff_no_sep.returncode != 0, "Expected git diff topic without -- to fail as ambiguous"
+        assert "fatal: ambiguous argument 'topic': both revision and filename" in diff_no_sep.stderr, (
+            f"Unexpected diff stderr: {diff_no_sep.stderr!r}"
+        )
+
+        diff_with_sep = run_git(repo, ["diff", "--", "topic"])
+        assert "diff --git a/topic b/topic" in diff_with_sep.stdout
+
+        run_git(repo, ["stash", "push", "--", "topic"])
+        assert (repo / "topic").read_text(encoding="utf-8") == "file-v1\n"
+        run_git(repo, ["stash", "pop"])
+        assert (repo / "topic").read_text(encoding="utf-8") == "file-v2\n"
 
         report = {
             "task": "R31-T005",
@@ -89,18 +109,23 @@ def main() -> int:
             "inputs": {
                 "commits": {"A": commit_a, "B": commit_b, "C": commit_c},
                 "spaced_paths": ["release notes.txt", "sample data/draft.txt"],
+                "ambiguous_name": "topic",
             },
             "expected": {
                 "status_after_stash": "M notes.txt",
-                "unquoted_split_fails": True,
+                "unquoted_split_error": "error: pathspec ':(prefix:0)release' did not match any file(s) known to git",
+                "ambiguous_diff_error": "fatal: ambiguous argument 'topic': both revision and filename",
                 "restored_after_pop": True,
             },
             "actual": {
                 "status_after_stash": status_after_stash,
                 "stash_list": stash_list,
-                "unquoted_split_returncode": bad_res.returncode,
+                "unquoted_split_stderr": bad_res.stderr.strip(),
+                "diff_without_separator_stderr": diff_no_sep.stderr.strip(),
+                "diff_with_separator_ok": diff_with_sep.returncode == 0,
                 "release_notes_after_pop": (repo / "release notes.txt").read_text(encoding="utf-8"),
                 "draft_after_pop": (repo / "sample data" / "draft.txt").read_text(encoding="utf-8"),
+                "topic_after_pop": (repo / "topic").read_text(encoding="utf-8"),
             },
             "passed": True,
         }
