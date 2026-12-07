@@ -1,0 +1,37 @@
+{
+  "task": "R31-T007",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "commits": {
+      "A": "16e9b436d8caddefb069245294b3f6ea015df014",
+      "B": "61e86f157923ee2d1495a174fe73a8adca3d4651",
+      "C": "28ecbc424e54011554b7285c4091a1962716732f"
+    },
+    "bad_command": "git checkout -b topic",
+    "repaired_commands": [
+      "git checkout -b whitespace",
+      "write CRLF to notes.txt",
+      "git commit -am 'Convert notes.txt to DOS'",
+      "git diff -b HEAD^ HEAD"
+    ]
+  },
+  "expected": {
+    "bad_exit_nonzero": true,
+    "head_unchanged_after_bad": "main",
+    "repaired_diff_b_empty": true,
+    "main_and_topic_fixed": true
+  },
+  "actual": {
+    "bad_returncode": 128,
+    "bad_stderr": "fatal: a branch named 'topic' already exists",
+    "whitespace_commit": "73df6e179df658b308d55135cb2c1b326e54f7b7",
+    "raw_diff_nonempty": true,
+    "diff_b_output": "",
+    "main_after": "28ecbc424e54011554b7285c4091a1962716732f",
+    "topic_after": "61e86f157923ee2d1495a174fe73a8adca3d4651"
+  },
+  "passed": true
+}
