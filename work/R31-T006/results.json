@@ -1,0 +1,35 @@
+{
+  "task": "R31-T006",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "initial_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "approach_1": ".gitattributes (notes.txt binary) + git diff",
+    "approach_2": "git diff --stat"
+  },
+  "expected": {
+    "attr_adds_file_to_index": true,
+    "attr_changes_tree": true,
+    "attr_diff_binary_msg": true,
+    "stat_leaves_tree_unchanged": true,
+    "stat_shows_summary": true
+  },
+  "actual": {
+    "attr_tree_after": "8e0cc652febceb1aa0153e85a2954b7d0afa4e7c",
+    "attr_ls_files": [
+      ".gitattributes",
+      "notes.txt",
+      "todo.txt"
+    ],
+    "attr_diff": "diff --git a/notes.txt b/notes.txt\nindex 4a58007..fbbee86 100644\nBinary files a/notes.txt and b/notes.txt differ",
+    "stat_tree_after": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "stat_ls_files": [
+      "notes.txt",
+      "todo.txt"
+    ],
+    "stat_diff": "notes.txt | 1 +\n 1 file changed, 1 insertion(+)"
+  },
+  "passed": true
+}
