@@ -1,0 +1,34 @@
+{
+  "task": "R31-T008",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "guide_test": "tests/guides/test_go_git.py",
+    "remote": "local bare repository via file:// URL"
+  },
+  "expected": {
+    "positive_exit_code": 0,
+    "omit_clone_exit_nonzero": true,
+    "history_count": 3,
+    "head_ref": "refs/heads/main"
+  },
+  "actual": {
+    "positive_exit_code": 0,
+    "positive_stdout": "go-git guide check passed.",
+    "omit_clone_returncode": 1,
+    "state": {
+      "commits": {
+        "A": "de149257f53548a6057442b8e1320f479e400ff3",
+        "B": "b1916f29872ca7c63c260cf80f4880d530d831d1",
+        "C": "4ccfd62a6eb3f59a75f500ddf3aa16e03e938b37"
+      },
+      "head_ref": "refs/heads/main",
+      "head_commit": "4ccfd62a6eb3f59a75f500ddf3aa16e03e938b37",
+      "topic_commit": "b1916f29872ca7c63c260cf80f4880d530d831d1",
+      "history_count": 3
+    }
+  },
+  "passed": true
+}
