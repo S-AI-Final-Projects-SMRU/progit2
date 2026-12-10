@@ -1,0 +1,28 @@
+{
+  "task": "R31-T009",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "commits": {
+      "A": "1dc15062ee0cab89f3e0b23aa0dc114fcab1d404",
+      "B": "746bf1b328ef1dda48a75eca14d3565e5f633424",
+      "C": "6790ada9aecacf423393019c6c892b4fda6004ee",
+      "D": "a85fe502a307492be520cf266308df0d03ddf694"
+    },
+    "remote_url": "file://<temp>/fork.git"
+  },
+  "expected": {
+    "prereq_head": "main",
+    "prereq_clean": true,
+    "prereq_local_config": true,
+    "merged_contains_C_and_D": true
+  },
+  "actual": {
+    "merged_head": "cd5aa4e80fb4051cdcf7d9a48f6a6d3e5060286d",
+    "contrib_txt": "pr change\n",
+    "status_clean_after": true
+  },
+  "passed": true
+}
