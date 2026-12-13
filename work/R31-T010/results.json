@@ -6,9 +6,9 @@
   },
   "inputs": {
     "commits": {
-      "A": "76e55556d144c3d6ffbe6f16fae58b4db45d5467",
-      "B": "7c612f907e68f4ad6db69d039842c463acf9fae2",
-      "C": "cc42c576dfad599c874ca459f3350777569c2cd7"
+      "A": "0d60211148ec75b6494475b723492834cbb89278",
+      "B": "b6fa2ee1c77e9cc7c46ee4ba7c41f24f68b95884",
+      "C": "dfa81733c6977c21fbbed747dc362b5d0fa6822b"
     },
     "remote_url": "file://<temp>/origin.git",
     "commands": [
@@ -34,9 +34,9 @@
     "local_branches": [
       "refs/heads/main"
     ],
-    "refs/heads/main": "cc42c576dfad599c874ca459f3350777569c2cd7",
-    "refs/remotes/origin/main": "cc42c576dfad599c874ca459f3350777569c2cd7",
-    "refs/remotes/origin/topic": "7c612f907e68f4ad6db69d039842c463acf9fae2",
+    "refs/heads/main": "dfa81733c6977c21fbbed747dc362b5d0fa6822b",
+    "refs/remotes/origin/main": "dfa81733c6977c21fbbed747dc362b5d0fa6822b",
+    "refs/remotes/origin/topic": "b6fa2ee1c77e9cc7c46ee4ba7c41f24f68b95884",
     "branch_a_output": [
       "* main",
       "  remotes/origin/HEAD -> origin/main",
