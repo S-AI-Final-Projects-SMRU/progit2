@@ -58,7 +58,13 @@ def main() -> int:
         assert run_git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip() == "main"
         assert run_git(repo, ["rev-parse", "HEAD"]).stdout.strip() == commit_c
 
-        # Smallest correction: use an unused branch name ('whitespace'), edit tracked file, commit -am, diff -b
+        # Alternative 1: switch to the existing 'topic' branch, then return to 'main'
+        run_git(repo, ["checkout", "topic"])
+        assert run_git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip() == "topic"
+        assert run_git(repo, ["rev-parse", "HEAD"]).stdout.strip() == commit_b
+        run_git(repo, ["checkout", "main"])
+
+        # Alternative 2: use an unused branch name ('whitespace'), edit tracked file, commit -am, diff -b
         run_git(repo, ["checkout", "-b", "whitespace"])
         (repo / "notes.txt").write_bytes(b"alpha\r\nbeta\r\n")
         run_git(repo, ["commit", "-am", "Convert notes.txt to DOS"])

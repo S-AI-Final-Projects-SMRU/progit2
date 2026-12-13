@@ -6,9 +6,9 @@
   },
   "inputs": {
     "commits": {
-      "A": "16e9b436d8caddefb069245294b3f6ea015df014",
-      "B": "61e86f157923ee2d1495a174fe73a8adca3d4651",
-      "C": "28ecbc424e54011554b7285c4091a1962716732f"
+      "A": "294339bbcd71a362fd06b10babca96cbdb7adbb8",
+      "B": "0899a9ef763333b634d1001af4adf3b5bdf6c019",
+      "C": "3d1a4d8907d21c3db63832a826caca0f76c6dd96"
     },
     "bad_command": "git checkout -b topic",
     "repaired_commands": [
@@ -27,11 +27,11 @@
   "actual": {
     "bad_returncode": 128,
     "bad_stderr": "fatal: a branch named 'topic' already exists",
-    "whitespace_commit": "73df6e179df658b308d55135cb2c1b326e54f7b7",
+    "whitespace_commit": "78affd3ec97e82295b4e2b449bcb825c66d4cfde",
     "raw_diff_nonempty": true,
     "diff_b_output": "",
-    "main_after": "28ecbc424e54011554b7285c4091a1962716732f",
-    "topic_after": "61e86f157923ee2d1495a174fe73a8adca3d4651"
+    "main_after": "3d1a4d8907d21c3db63832a826caca0f76c6dd96",
+    "topic_after": "0899a9ef763333b634d1001af4adf3b5bdf6c019"
   },
   "passed": true
 }
