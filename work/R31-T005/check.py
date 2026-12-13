@@ -103,6 +103,12 @@ def main() -> int:
         run_git(repo, ["stash", "pop"])
         assert (repo / "topic").read_text(encoding="utf-8") == "file-v2\n"
 
+        # Also verify git stash push topic works without --
+        run_git(repo, ["stash", "push", "topic"])
+        assert (repo / "topic").read_text(encoding="utf-8") == "file-v1\n"
+        run_git(repo, ["stash", "pop"])
+        assert (repo / "topic").read_text(encoding="utf-8") == "file-v2\n"
+
         report = {
             "task": "R31-T005",
             "tool_versions": {"git": git_version, "python": python_version},
