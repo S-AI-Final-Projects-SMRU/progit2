@@ -1,0 +1,53 @@
+{
+  "task": "R31-T010",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "inputs": {
+    "commits": {
+      "A": "76e55556d144c3d6ffbe6f16fae58b4db45d5467",
+      "B": "7c612f907e68f4ad6db69d039842c463acf9fae2",
+      "C": "cc42c576dfad599c874ca459f3350777569c2cd7"
+    },
+    "remote_url": "file://<temp>/origin.git",
+    "commands": [
+      "git clone <url> work",
+      "git branch -a"
+    ]
+  },
+  "expected": {
+    "head_ref": "refs/heads/main",
+    "local_branches": [
+      "refs/heads/main"
+    ],
+    "origin_main_at": "C",
+    "origin_topic_at": "B",
+    "index_files": [
+      "notes.txt",
+      "todo.txt"
+    ],
+    "status_clean": true
+  },
+  "actual": {
+    "head_ref": "refs/heads/main",
+    "local_branches": [
+      "refs/heads/main"
+    ],
+    "refs/heads/main": "cc42c576dfad599c874ca459f3350777569c2cd7",
+    "refs/remotes/origin/main": "cc42c576dfad599c874ca459f3350777569c2cd7",
+    "refs/remotes/origin/topic": "7c612f907e68f4ad6db69d039842c463acf9fae2",
+    "branch_a_output": [
+      "* main",
+      "  remotes/origin/HEAD -> origin/main",
+      "  remotes/origin/main",
+      "  remotes/origin/topic"
+    ],
+    "index_files": [
+      "notes.txt",
+      "todo.txt"
+    ],
+    "status_clean": true
+  },
+  "passed": true
+}
